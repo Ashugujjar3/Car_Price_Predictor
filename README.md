@@ -27,7 +27,7 @@ Built a predictive model using **Linear Regression** to estimate used car prices
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/yourusername/Car-Price-Predictor.git
+git clone https://github.com/Ashugujjar3/Car-Price-Predictor.git
 cd Car-Price-Predictor
 ```
 
