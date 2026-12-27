@@ -1,53 +1,112 @@
-# Car Price Predictor | Academic Project
+# Used Car Price Predictor
 
-An academic project that predicts the selling price of used cars using Machine Learning.
+A beginner machine-learning project that estimates the selling price of a used car. It includes a trained scikit-learn model and a Streamlit web interface.
 
-## Overview
-Built a predictive model using **Linear Regression** to estimate used car prices based on various features like year, mileage, fuel type, etc.
+> **Project note:** This is an academic/learning project. The supplied CSV contains only 25 records, so its predictions should not be treated as reliable market valuations.
 
-**Achieved R² Score: ~0.84**
+## Demo features
 
-## Features Used
-- Year (Car Age calculated)
-- Present Price
-- Kms Driven
-- Fuel Type
-- Seller Type
-- Transmission
-- Owner
+- Predict an estimated selling price in ₹ lakhs.
+- Enter year, current showroom price, kilometres driven, fuel type, seller type, transmission, and previous-owner count.
+- Uses a Linear Regression model trained with scikit-learn.
+- Streamlit interface for interactive predictions.
 
-## Technologies
+## Tech stack
+
 - Python
 - Pandas
 - NumPy
-- Scikit-learn
-- Matplotlib & Seaborn (for visualization)
+- scikit-learn
+- Streamlit
 
-## How to Run
+## Repository files
 
-1. Clone the repository:
+| File | Purpose |
+|---|---|
+| `app.py` | Streamlit prediction interface |
+| `car_price_predictor.py` | Model training and evaluation |
+| `car_data.csv` | Dataset used for training |
+| `car_price_model.pkl` | Serialized trained model |
+| `requirements.txt` | Python dependencies |
+
+## Run locally
+
+### 1. Clone this repository
+
 ```bash
-git clone https://github.com/Ashugujjar3/Car-Price-Predictor.git
-cd Car-Price-Predictor
+git clone https://github.com/Ashugujjar3/Car_Price_Predictor.git
+cd Car_Price_Predictor
 ```
 
-2. Install dependencies:
+### 2. Create and activate a virtual environment (recommended)
+
+Windows:
+
 ```bash
-pip install -r requirements.txt
+python -m venv .venv
+.venv\Scripts\activate
 ```
 
-3. Run the model:
+macOS/Linux:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 4. Start the web app
+
+```bash
+streamlit run app.py
+```
+
+Streamlit will display a local URL in the terminal. Open that URL in your browser.
+
+## Retrain the model
+
+To train the model again using the CSV:
+
 ```bash
 python car_price_predictor.py
 ```
 
-## Results
-- R² Score: **0.84**
-- Mean Absolute Error: **1.2 Lakhs** (approx)
+This script evaluates the model on a held-out test split and saves `car_price_model.pkl`.
 
-## Future Improvements
-- Try Random Forest / XGBoost
-- Add Streamlit Web App
-- Hyperparameter Tuning
+## Model inputs
 
-Made By Ashu for academic portfolio.
+The model uses:
+
+- Year
+- Present showroom price
+- Kilometres driven
+- Fuel type
+- Seller type
+- Transmission
+- Previous-owner code
+- Derived car age
+
+The app maps First owner to `0` and Second owner to `1`, matching the values in the supplied CSV. Other owner categories are not exposed because they are not represented in this dataset.
+
+## Limitations
+
+- The dataset contains only 25 records; model performance may not generalize.
+- The model is a simple Linear Regression baseline.
+- Predictions depend on the quality and range of the training data.
+- A larger, more representative dataset and cross-validation are needed before making real-world claims about accuracy.
+
+## Future improvements
+
+- Collect a larger and more representative dataset.
+- Add cross-validation and compare multiple regression models.
+- Add error analysis and visualizations.
+- Deploy the Streamlit app after validating the model.
+
+## Author
+
+**Ashu** — [GitHub](https://github.com/Ashugujjar3)
